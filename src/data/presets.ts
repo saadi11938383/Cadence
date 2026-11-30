@@ -1,0 +1,193 @@
+import {CategoryMeta, Habit, HabitCategory, PresetTemplate} from '../types/habit';
+
+export const CATEGORY_META: Record<HabitCategory, CategoryMeta> = {
+  'eye-care': {
+    id: 'eye-care',
+    label: 'Eye Care',
+    tintHex: '#D0BCFF',
+    tintBg: 'bg-[#D0BCFF]/14',
+    tintText: 'text-[#D0BCFF]',
+    ringStroke: '#D0BCFF',
+  },
+  hydration: {
+    id: 'hydration',
+    label: 'Hydration',
+    tintHex: '#A8C7FA',
+    tintBg: 'bg-[#A8C7FA]/14',
+    tintText: 'text-[#A8C7FA]',
+    ringStroke: '#A8C7FA',
+  },
+  posture: {
+    id: 'posture',
+    label: 'Posture & Move',
+    tintHex: '#F7C6A3',
+    tintBg: 'bg-[#F7C6A3]/14',
+    tintText: 'text-[#F7C6A3]',
+    ringStroke: '#F7C6A3',
+  },
+  mindfulness: {
+    id: 'mindfulness',
+    label: 'Mindfulness',
+    tintHex: '#A8DAB5',
+    tintBg: 'bg-[#A8DAB5]/14',
+    tintText: 'text-[#A8DAB5]',
+    ringStroke: '#A8DAB5',
+  },
+  custom: {
+    id: 'custom',
+    label: 'Custom',
+    tintHex: '#E6E8EE',
+    tintBg: 'bg-[#E6E8EE]/10',
+    tintText: 'text-[#E6E8EE]',
+    ringStroke: '#A8DAB5',
+  },
+};
+
+export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
+export const WEEKDAYS = [1, 2, 3, 4, 5];
+
+export const DEFAULT_HABITS: Habit[] = [
+  {
+    id: 'starter-water-90m',
+    name: 'Drink a Glass of Water',
+    cue: 'Take a full glass of water and reset your focus.',
+    category: 'hydration',
+    intervalSeconds: 90 * 60, // 1.5 hours
+    actionDurationSeconds: 0,
+    isEnabled: false,
+    schedule: {
+      enabled: true,
+      startTime: '09:00',
+      endTime: '22:00',
+      daysOfWeek: ALL_DAYS,
+    },
+    soundId: 'dewdrop',
+    nextTriggerAt: null,
+    dailyGoal: 8,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 'starter-eye-20-20',
+    name: '20-20-20 Screen Eye Rest',
+    cue: 'Look at something 20 feet away for 20 seconds to relax eye strain.',
+    category: 'eye-care',
+    intervalSeconds: 20 * 60, // 20 minutes
+    actionDurationSeconds: 20, // 20-second guided look-away timer
+    isEnabled: false,
+    schedule: {
+      enabled: true,
+      startTime: '09:00',
+      endTime: '19:00',
+      daysOfWeek: WEEKDAYS,
+    },
+    soundId: 'soft-bell',
+    nextTriggerAt: null,
+    dailyGoal: 12,
+    createdAt: new Date().toISOString(),
+  },
+];
+
+export const PRESET_TEMPLATES: PresetTemplate[] = [
+  {
+    id: 'preset-eye-20-20-20',
+    name: '20-20-20 Eye Rest',
+    cue: 'Look 20 feet away from your laptop screen for 20 seconds.',
+    category: 'eye-care',
+    intervalSeconds: 20 * 60,
+    actionDurationSeconds: 20,
+    schedule: {
+      enabled: true,
+      startTime: '09:00',
+      endTime: '19:00',
+      daysOfWeek: WEEKDAYS,
+    },
+    soundId: 'soft-bell',
+    dailyGoal: 12,
+    summary: 'Every 20m during work hours with a guided 20s look-away timer.',
+  },
+  {
+    id: 'preset-eye-20s-rapid',
+    name: '20s Look-Away Focus Drill',
+    cue: 'Shift your gaze away from the screen for 20 seconds right now.',
+    category: 'eye-care',
+    intervalSeconds: 20,
+    actionDurationSeconds: 20,
+    schedule: {
+      enabled: false,
+      startTime: '09:00',
+      endTime: '22:00',
+      daysOfWeek: ALL_DAYS,
+    },
+    soundId: 'double-tap',
+    dailyGoal: 10,
+    summary: 'Rapid 20-second interval + 20-second look-away countdown for testing or intense eye-rest drills.',
+  },
+  {
+    id: 'preset-water-90m',
+    name: 'Hydration Every 1.5 Hours',
+    cue: 'Drink a full glass of water.',
+    category: 'hydration',
+    intervalSeconds: 90 * 60,
+    actionDurationSeconds: 0,
+    schedule: {
+      enabled: true,
+      startTime: '09:00',
+      endTime: '22:00',
+      daysOfWeek: ALL_DAYS,
+    },
+    soundId: 'dewdrop',
+    dailyGoal: 8,
+    summary: 'Automatically runs from 9:00 AM to 10:00 PM with a refreshing water chime.',
+  },
+  {
+    id: 'preset-posture-45m',
+    name: 'Posture & Shoulder Reset',
+    cue: 'Drop your shoulders, unclench your jaw, and sit upright.',
+    category: 'posture',
+    intervalSeconds: 45 * 60,
+    actionDurationSeconds: 15,
+    schedule: {
+      enabled: true,
+      startTime: '09:00',
+      endTime: '18:00',
+      daysOfWeek: WEEKDAYS,
+    },
+    soundId: 'marimba',
+    dailyGoal: 8,
+    summary: 'Quick 15-second alignment check every 45 minutes while working.',
+  },
+  {
+    id: 'preset-stretch-60m',
+    name: 'Hourly Stand & Stretch',
+    cue: 'Stand up, stretch your arms overhead, and roll your neck gently.',
+    category: 'posture',
+    intervalSeconds: 60 * 60,
+    actionDurationSeconds: 30,
+    schedule: {
+      enabled: true,
+      startTime: '09:30',
+      endTime: '18:30',
+      daysOfWeek: WEEKDAYS,
+    },
+    soundId: 'crisp-chime',
+    dailyGoal: 8,
+    summary: 'Prevents desk stiffness with a 30-second guided movement break every hour.',
+  },
+  {
+    id: 'preset-breath-2h',
+    name: 'Box Breathing Reset',
+    cue: 'Inhale 4s, hold 4s, exhale 4s, hold 4s to calm your nervous system.',
+    category: 'mindfulness',
+    intervalSeconds: 2 * 60 * 60,
+    actionDurationSeconds: 60,
+    schedule: {
+      enabled: true,
+      startTime: '08:30',
+      endTime: '21:00',
+      daysOfWeek: ALL_DAYS,
+    },
+    soundId: 'zen-gong',
+    dailyGoal: 6,
+    summary: 'One-minute guided breath countdown every 2 hours with a resonant Zen Bowl.',
+  },
+];

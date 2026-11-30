@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #111318;
+  --color-surface: #1A1D24;
+  --color-surface-elevated: #232732;
+  --color-surface-hover: #2A2F3D;
+  --color-ink: #E6E8EE;
+  --color-ink-muted: #9BA3B4;
+  --color-ink-subtle: #6E7687;
+
+  --color-sage: #A8DAB5;
+  --color-sage-ink: #0B2E19;
+  --color-sky-tint: #A8C7FA;
+  --color-sky-ink: #082756;
+  --color-lavender: #D0BCFF;
+  --color-lavender-ink: #2C1258;
+  --color-apricot: #F7C6A3;
+  --color-apricot-ink: #472006;
+  --color-rose-tint: #F2B8B5;
+  --color-rose-ink: #531010;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #111318;
+  --surface: #1A1D24;
+  --surface-elevated: #232732;
+  --primary: #A8DAB5;
+  --primary-foreground: #0B2E19;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: #E6E8EE;
+  font-family: var(--font-sans);
+  letter-spacing: 0.01em;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.25rem);
+}
+
+/* Custom dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Range input styling for Material You Dark */
+input[type="range"] {
+  accent-color: #A8DAB5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
